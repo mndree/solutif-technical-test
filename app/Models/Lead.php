@@ -1,0 +1,75 @@
+<?php
+
+/**
+ * Created by Reliese Model.
+ */
+
+namespace App\Models;
+
+use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Model;
+
+/**
+ * Class Lead
+ *
+ * @property uuid $id
+ * @property string $code
+ * @property uuid $user_id
+ * @property uuid $status_id
+ * @property string $name
+ * @property string|null $description
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ *
+ * @property User $user
+ * @property Status $status
+ * @property Collection|Customer[] $customers
+ * @property Collection|Product[] $products
+ *
+ * @package App\Models
+ */
+class Lead extends Model
+{
+	protected $table = 'leads';
+	public $incrementing = false;
+    protected $keyType = 'string';
+
+	protected $casts = [
+		'id' => 'string',
+		'user_id' => 'string',
+		'status_id' => 'string'
+	];
+
+	protected $fillable = [
+		'code',
+		'user_id',
+		'status_id',
+		'name',
+		'description'
+	];
+
+	public function user()
+	{
+		return $this->belongsTo(User::class);
+	}
+
+	public function status()
+	{
+		return $this->belongsTo(Status::class);
+	}
+
+	public function customers()
+	{
+		return $this->belongsToMany(Customer::class, 'lead_customer')
+					->withPivot('id')
+					->withTimestamps();
+	}
+
+	public function products()
+	{
+		return $this->belongsToMany(Product::class)
+					->withPivot('id')
+					->withTimestamps();
+	}
+}
