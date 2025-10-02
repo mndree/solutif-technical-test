@@ -18,6 +18,7 @@ return new class extends Migration
             $table->string('name');
             $table->string('postal_code');
             $table->timestamps();
+            $table->softDeletes();
 
             $table->foreign('district_id')->references('id')->on('districts')->onDelete('cascade');
         });

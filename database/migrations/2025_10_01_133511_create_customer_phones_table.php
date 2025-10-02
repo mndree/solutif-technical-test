@@ -16,6 +16,7 @@ return new class extends Migration
             $table->uuid('customer_id');
             $table->string('phone_number');
             $table->timestamps();
+            $table->softDeletes();
 
             $table->foreign('customer_id')->references('id')->on('customers')->onDelete('cascade');
         });

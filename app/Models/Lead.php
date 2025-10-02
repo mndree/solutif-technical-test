@@ -9,6 +9,8 @@ namespace App\Models;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
  * Class Lead
@@ -31,6 +33,7 @@ use Illuminate\Database\Eloquent\Model;
  */
 class Lead extends Model
 {
+    use SoftDeletes;
 	protected $table = 'leads';
 	public $incrementing = false;
     protected $keyType = 'string';
@@ -49,13 +52,13 @@ class Lead extends Model
 		'description'
 	];
 
-	public function user()
-	{
+	public function user(): BelongsTo
+    {
 		return $this->belongsTo(User::class);
 	}
 
-	public function status()
-	{
+	public function status(): BelongsTo
+    {
 		return $this->belongsTo(Status::class);
 	}
 

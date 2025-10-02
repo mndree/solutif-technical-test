@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('code')->unique();
             $table->string('name');
             $table->timestamps();
+            $table->softDeletes();
 
             $table->foreign('province_id')->references('id')->on('provinces')->onDelete('cascade');
         });

@@ -9,6 +9,7 @@ namespace App\Models;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
  * Class District
@@ -28,6 +29,7 @@ use Illuminate\Database\Eloquent\Model;
  */
 class District extends Model
 {
+    use SoftDeletes;
 	protected $table = 'districts';
 	public $incrementing = false;
     protected $keyType = 'string';

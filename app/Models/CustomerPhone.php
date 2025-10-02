@@ -8,6 +8,7 @@ namespace App\Models;
 
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
  * Class CustomerPhone
@@ -24,6 +25,7 @@ use Illuminate\Database\Eloquent\Model;
  */
 class CustomerPhone extends Model
 {
+    use SoftDeletes;
 	protected $table = 'customer_phones';
 	public $incrementing = false;
     protected $keyType = 'string';

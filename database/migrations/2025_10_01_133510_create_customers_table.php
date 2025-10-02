@@ -21,6 +21,7 @@ return new class extends Migration
             $table->uuid('sub_district_id');
             $table->string('postal_code')->nullable();
             $table->timestamps();
+            $table->softDeletes();
 
             $table->foreign('province_id')->references('id')->on('provinces');
             $table->foreign('city_id')->references('id')->on('cities');
