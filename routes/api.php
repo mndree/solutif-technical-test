@@ -6,6 +6,7 @@ use App\Http\Controllers\TestController;
 use App\Http\Controllers\MasterDataController;
 use App\Http\Controllers\LeadController;
 use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\ProductController;
 
 Route::post('/login', [AuthController::class, 'login']);
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth.token');
@@ -27,5 +28,8 @@ Route::middleware('auth.token')->group(function () {
 
     // Customer endpoints
     Route::apiResource('customers', CustomerController::class);
+    
+    // Product endpoints
+    Route::apiResource('products', ProductController::class);
 });
 

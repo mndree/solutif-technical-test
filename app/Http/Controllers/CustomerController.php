@@ -7,17 +7,71 @@ use App\Models\CustomerPhone;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 
 class CustomerController extends Controller
 {
 	/**
+	 * Validate if the given value is a valid UUID
+	 */
+	private function validateUuid(string $value, string $fieldName = 'ID'): ?JsonResponse
+	{
+		if (!Str::isUuid($value)) {
+			return response()->json([
+				'success' => false,
+				'message' => "Invalid {$fieldName} format"
+			], 400);
+		}
+		return null;
+	}
+
+	/**
+	 * Log error details and return safe error response
+	 */
+	private function handleError(\Exception $e, string $operation, array $context = []): JsonResponse
+	{
+		Log::error("Failed to {$operation}", array_merge([
+			'error' => $e->getMessage(),
+			'file' => $e->getFile(),
+			'line' => $e->getLine(),
+			'trace' => $e->getTraceAsString()
+		], $context));
+
+		return response()->json([
+			'success' => false,
+			'message' => 'Something went wrong, please try again later'
+		], 500);
+	}
+
+	/**
 	 * Display a listing of customers
 	 */
 	public function index(Request $request): JsonResponse
 	{
 		try {
+			// Validate UUID parameters if provided
+			if ($request->province_id) {
+				$validation = $this->validateUuid($request->province_id, 'Province ID');
+				if ($validation) return $validation;
+			}
+
+			if ($request->city_id) {
+				$validation = $this->validateUuid($request->city_id, 'City ID');
+				if ($validation) return $validation;
+			}
+
+			if ($request->district_id) {
+				$validation = $this->validateUuid($request->district_id, 'District ID');
+				if ($validation) return $validation;
+			}
+
+			if ($request->sub_district_id) {
+				$validation = $this->validateUuid($request->sub_district_id, 'Sub District ID');
+				if ($validation) return $validation;
+			}
+
 			$query = Customer::with([
 				'customer_phones:id,customer_id,phone_number',
 				'province:id,code,name',
@@ -45,11 +99,7 @@ class CustomerController extends Controller
 				'data' => $customers,
 			], 200);
 		} catch (\Exception $e) {
-			return response()->json([
-				'success' => false,
-				'message' => 'Failed to retrieve customers',
-				'error' => $e->getMessage(),
-			], 500);
+			return $this->handleError($e, 'retrieve customers');
 		}
 	}
 
@@ -58,28 +108,42 @@ class CustomerController extends Controller
 	 */
 	public function store(Request $request): JsonResponse
 	{
-		$validator = Validator::make($request->all(), [
-			'name' => 'required|string|max:255',
-			'address' => 'nullable|string',
-			'province_id' => 'required|exists:provinces,id',
-			'city_id' => 'required|exists:cities,id',
-			'district_id' => 'required|exists:districts,id',
-			'sub_district_id' => 'required|exists:sub_districts,id',
-			'postal_code' => 'nullable|string|max:20',
-			'phone_numbers' => 'nullable|array',
-			'phone_numbers.*' => 'string',
-		]);
-
-		if ($validator->fails()) {
-			return response()->json([
-				'success' => false,
-				'message' => 'Validation failed',
-				'errors' => $validator->errors(),
-			], 422);
-		}
-
-		DB::beginTransaction();
 		try {
+			// Validate UUID fields first
+			$validation = $this->validateUuid($request->province_id, 'Province ID');
+			if ($validation) return $validation;
+
+			$validation = $this->validateUuid($request->city_id, 'City ID');
+			if ($validation) return $validation;
+
+			$validation = $this->validateUuid($request->district_id, 'District ID');
+			if ($validation) return $validation;
+
+			$validation = $this->validateUuid($request->sub_district_id, 'Sub District ID');
+			if ($validation) return $validation;
+
+			$validator = Validator::make($request->all(), [
+				'name' => 'required|string|max:255',
+				'address' => 'nullable|string',
+				'province_id' => 'required|exists:provinces,id',
+				'city_id' => 'required|exists:cities,id',
+				'district_id' => 'required|exists:districts,id',
+				'sub_district_id' => 'required|exists:sub_districts,id',
+				'postal_code' => 'nullable|string|max:20',
+				'phone_numbers' => 'nullable|array',
+				'phone_numbers.*' => 'string',
+			]);
+
+			if ($validator->fails()) {
+				return response()->json([
+					'success' => false,
+					'message' => 'Validation failed',
+					'errors' => $validator->errors(),
+				], 422);
+			}
+
+			DB::beginTransaction();
+
 			$customer = new Customer();
 			$customer->id = (string) Str::uuid();
 			$customer->name = $request->name;
@@ -112,11 +176,7 @@ class CustomerController extends Controller
 			], 201);
 		} catch (\Exception $e) {
 			DB::rollBack();
-			return response()->json([
-				'success' => false,
-				'message' => 'Failed to create customer',
-				'error' => $e->getMessage(),
-			], 500);
+			return $this->handleError($e, 'create customer');
 		}
 	}
 
