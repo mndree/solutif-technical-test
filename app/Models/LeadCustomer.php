@@ -13,9 +13,9 @@ use Illuminate\Support\Str;
 /**
  * Class LeadCustomer
  *
- * @property uuid $id
- * @property uuid $customer_id
- * @property uuid $lead_id
+ * @property string $id
+ * @property string $customer_id
+ * @property string $lead_id
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  *

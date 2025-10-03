@@ -14,8 +14,8 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 /**
  * Class District
  *
- * @property uuid $id
- * @property uuid $city_id
+ * @property string $id
+ * @property string $city_id
  * @property string $code
  * @property string $name
  * @property Carbon|null $created_at

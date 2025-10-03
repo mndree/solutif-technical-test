@@ -22,6 +22,124 @@ This API provides endpoints for managing leads in the system. All endpoints requ
   }
   ```
 
+## Product Endpoints
+
+### 1. Get Products List
+- **Endpoint**: `GET /api/products`
+- **Description**: Retrieve list of products
+- **Query Parameters**:
+  - `search` (optional): Search by product name or code
+  - `sort_by` (optional): Sort field (name, code, price, created_at, updated_at)
+  - `sort_order` (optional): Sort order (asc, desc)
+  - `per_page` (optional): Number of items per page (1-100, default: 15)
+- **Response**:
+  ```json
+  {
+    "success": true,
+    "message": "Products retrieved successfully",
+    "data": {
+      "current_page": 1,
+      "data": [
+        {
+          "id": "uuid",
+          "code": "PRD-001",
+          "name": "Product Name",
+          "price": 100000.00,
+          "created_at": "2024-01-01T12:00:00.000000Z",
+          "updated_at": "2024-01-01T12:00:00.000000Z"
+        }
+      ],
+      "total": 1,
+      "per_page": 15
+    }
+  }
+  ```
+
+### 2. Create Product
+- **Endpoint**: `POST /api/products`
+- **Description**: Create a new product
+- **Request Body**:
+  ```json
+  {
+    "code": "PRD-001",
+    "name": "Product Name",
+    "price": 100000.00
+  }
+  ```
+- **Response**:
+  ```json
+  {
+    "success": true,
+    "message": "Product created successfully",
+    "data": {
+      "id": "uuid",
+      "code": "PRD-001",
+      "name": "Product Name",
+      "price": 100000.00,
+      "created_at": "2024-01-01T12:00:00.000000Z",
+      "updated_at": "2024-01-01T12:00:00.000000Z"
+    }
+  }
+  ```
+
+### 3. Get Product Detail
+- **Endpoint**: `GET /api/products/{id}`
+- **Description**: Retrieve specific product details
+- **Response**:
+  ```json
+  {
+    "success": true,
+    "message": "Product retrieved successfully",
+    "data": {
+      "id": "uuid",
+      "code": "PRD-001",
+      "name": "Product Name",
+      "price": 100000.00,
+      "created_at": "2024-01-01T12:00:00.000000Z",
+      "updated_at": "2024-01-01T12:00:00.000000Z"
+    }
+  }
+  ```
+
+### 4. Update Product
+- **Endpoint**: `PUT /api/products/{id}`
+- **Description**: Update existing product
+- **Request Body**:
+  ```json
+  {
+    "code": "PRD-001-UPDATED",
+    "name": "Updated Product Name",
+    "price": 150000.00
+  }
+  ```
+- **Response**:
+  ```json
+  {
+    "success": true,
+    "message": "Product updated successfully",
+    "data": {
+      "id": "uuid",
+      "code": "PRD-001-UPDATED",
+      "name": "Updated Product Name",
+      "price": 150000.00,
+      "created_at": "2024-01-01T12:00:00.000000Z",
+      "updated_at": "2024-01-01T12:30:00.000000Z"
+    }
+  }
+  ```
+
+### 5. Delete Product
+- **Endpoint**: `DELETE /api/products/{id}`
+- **Description**: Delete a product (soft delete)
+- **Response**:
+  ```json
+  {
+    "success": true,
+    "message": "Product deleted successfully"
+  }
+  ```
+- **Note**: Product cannot be deleted if it's associated with any leads.
+
 ## Lead Endpoints
 
 ### 1. Get Leads List

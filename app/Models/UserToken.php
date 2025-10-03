@@ -13,8 +13,8 @@ use Illuminate\Support\Str;
 /**
  * Class UserToken
  *
- * @property uuid $id
- * @property uuid $user_id
+ * @property string $id
+ * @property string $user_id
  * @property string $token
  * @property Carbon $expires_at
  * @property Carbon|null $created_at

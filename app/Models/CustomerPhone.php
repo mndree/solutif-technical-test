@@ -14,8 +14,8 @@ use Illuminate\Support\Str;
 /**
  * Class CustomerPhone
  *
- * @property uuid $id
- * @property uuid $customer_id
+ * @property string $id
+ * @property string $customer_id
  * @property string $phone_number
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at

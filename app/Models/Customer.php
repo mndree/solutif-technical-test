@@ -15,13 +15,13 @@ use Illuminate\Support\Str;
 /**
  * Class Customer
  *
- * @property uuid $id
+ * @property string $id
  * @property string $name
  * @property string|null $address
- * @property uuid $province_id
- * @property uuid $city_id
- * @property uuid $district_id
- * @property uuid $sub_district_id
+ * @property string $province_id
+ * @property string $city_id
+ * @property string $district_id
+ * @property string $sub_district_id
  * @property string|null $postal_code
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at

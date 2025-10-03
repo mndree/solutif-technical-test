@@ -16,8 +16,8 @@ use Laravel\Sanctum\HasApiTokens;
 /**
  * Class User
  *
- * @property uuid $id
- * @property uuid $role_id
+ * @property string $id
+ * @property string $role_id
  * @property string $name
  * @property string $email
  * @property string $password

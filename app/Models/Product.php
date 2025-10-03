@@ -14,7 +14,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 /**
  * Class Product
  *
- * @property uuid $id
+ * @property string $id
  * @property string $code
  * @property string $name
  * @property float $price

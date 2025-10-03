@@ -16,10 +16,10 @@ use Illuminate\Support\Str;
 /**
  * Class Lead
  *
- * @property uuid $id
+ * @property string $id
  * @property string $code
- * @property uuid $user_id
- * @property uuid $status_id
+ * @property string $user_id
+ * @property string $status_id
  * @property string $name
  * @property string|null $description
  * @property Carbon|null $created_at

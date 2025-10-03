@@ -14,7 +14,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 /**
  * Class Status
  *
- * @property uuid $id
+ * @property string $id
  * @property string $code
  * @property string $name
  * @property Carbon|null $created_at
